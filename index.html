@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal POO - Fatec Mogi Mirim</title>
-    
+
     <!-- Framework Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- ATUALIZADO: Fonte institucional "Open Sans" do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- ATUALIZADO: Link para a folha de estilos externa -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="bg-gray-50 text-gray-800">
 
     <!-- Header -->
@@ -23,13 +25,23 @@
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-4">
                 <!-- ATUALIZADO: Logo oficial da Fatec Mogi Mirim -->
-                <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim" class="h-12 md:h-16" onerror="this.onerror=null;this.src='https://placehold.co/200x60/e2e8f0/333?text=Fatec+Mogi+Mirim';">
+                <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim" class="h-12 md:h-16"
+                    onerror="this.onerror=null;this.src='https://placehold.co/200x60/e2e8f0/333?text=Fatec+Mogi+Mirim';">
             </div>
             <div class="flex items-center space-x-4">
                 <!-- Theme Toggle Button -->
-                <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
-                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                <button id="theme-toggle" type="button"
+                    class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                            fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
                 </button>
             </div>
         </div>
@@ -37,7 +49,7 @@
 
     <!-- Main Content -->
     <main class="container mx-auto px-6 py-8">
-        
+
         <!-- Presentation Section -->
         <section class="text-center mb-12">
             <h1 class="text-3xl md:text-5xl font-bold cps-red mb-2">Programação Orientada a Objetos</h1>
@@ -55,7 +67,8 @@
                             <h3 class="text-xl font-semibold text-gray-700">Encapsulamento</h3>
                         </div>
                         <div class="flip-card-back bg-cps-red text-white">
-                            <p class="text-sm">Agrupar dados (atributos) e os métodos que os manipulam em uma única unidade, a classe, escondendo os detalhes internos.</p>
+                            <p class="text-sm">Agrupar dados (atributos) e os métodos que os manipulam em uma única
+                                unidade, a classe, escondendo os detalhes internos.</p>
                         </div>
                     </div>
                 </div>
@@ -66,7 +79,8 @@
                             <h3 class="text-xl font-semibold text-gray-700">Herança</h3>
                         </div>
                         <div class="flip-card-back bg-cps-red text-white">
-                            <p class="text-sm">Permite que uma classe (subclasse) herde atributos e métodos de outra classe (superclasse), promovendo o reuso de código.</p>
+                            <p class="text-sm">Permite que uma classe (subclasse) herde atributos e métodos de outra
+                                classe (superclasse), promovendo o reuso de código.</p>
                         </div>
                     </div>
                 </div>
@@ -77,7 +91,8 @@
                             <h3 class="text-xl font-semibold text-gray-700">Polimorfismo</h3>
                         </div>
                         <div class="flip-card-back bg-cps-red text-white">
-                            <p class="text-sm">A capacidade de objetos de diferentes classes responderem à mesma mensagem (chamada de método) de maneiras específicas.</p>
+                            <p class="text-sm">A capacidade de objetos de diferentes classes responderem à mesma
+                                mensagem (chamada de método) de maneiras específicas.</p>
                         </div>
                     </div>
                 </div>
@@ -88,30 +103,193 @@
                             <h3 class="text-xl font-semibold text-gray-700">Abstração</h3>
                         </div>
                         <div class="flip-card-back bg-cps-red text-white">
-                            <p class="text-sm">Focar nos aspectos essenciais de um objeto, ignorando detalhes irrelevantes. A classe é o resultado da abstração.</p>
+                            <p class="text-sm">Focar nos aspectos essenciais de um objeto, ignorando detalhes
+                                irrelevantes. A classe é o resultado da abstração.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+
+
         <!-- Materials Section -->
         <section class="bg-white p-6 md:p-8 rounded-xl shadow-xl">
             <h2 class="text-2xl font-bold mb-6 text-center">Materiais de Aula</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Links dos materiais (href="#" como placeholder) -->
-                <a href="https://maromo.my.canva.site/maromopoo01" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 01</h3><p class="text-sm">Introdução aos conceitos de POO e comparação com o paradigma estruturado.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo02" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 02</h3><p class="text-sm">Introdução à Linguagem Java, suas características, plataformas e componentes (JVM, JRE, JDK).</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo03" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 03</h3><p class="text-sm">Recursos básicos da linguagem: variáveis, operadores, estruturas de controle e I/O.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo04" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 04</h3><p class="text-sm">Trabalhando com Vetores (Arrays) e Matrizes para estruturação de dados.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo05" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 05</h3><p class="text-sm">Construtores, Sobrecarga (Overload), a referência 'this' e a classe Math.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo06" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 06</h3><p class="text-sm">Herança, Sobrescrita (Override) de métodos e Classes/Métodos Abstratos.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo07" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 07</h3><p class="text-sm">Criação de Interfaces Gráficas (GUI) com as bibliotecas AWT e Swing.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo08" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 08</h3><p class="text-sm">Mecanismos de Tratamento de Exceções para criar programas robustos.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo09" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 09</h3><p class="text-sm">Uso de Coleções (Collections) e Genéricos para manipulação de grupos de objetos.</p></a>
-                <a href="https://maromo.my.canva.site/maromopoo10" target="_blank" class="material-card"><h3 class="font-bold text-lg cps-red mb-2">Material 10</h3><p class="text-sm">Interfaces e Polimorfismo sem hierarquia, definindo contratos de comportamento.</p></a>
+                <a href="https://maromo.my.canva.site/maromopoo01" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 01</h3>
+                    <p class="text-sm">Introdução aos conceitos de POO e comparação com o paradigma estruturado.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo02" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 02</h3>
+                    <p class="text-sm">Introdução à Linguagem Java, suas características, plataformas e componentes
+                        (JVM, JRE, JDK).</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo03" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 03</h3>
+                    <p class="text-sm">Recursos básicos da linguagem: variáveis, operadores, estruturas de controle e
+                        I/O.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo04" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 04</h3>
+                    <p class="text-sm">Trabalhando com Vetores (Arrays) e Matrizes para estruturação de dados.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo05" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 05</h3>
+                    <p class="text-sm">Construtores, Sobrecarga (Overload), a referência 'this' e a classe Math.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo06" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 06</h3>
+                    <p class="text-sm">Herança, Sobrescrita (Override) de métodos e Classes/Métodos Abstratos.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo07" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 07</h3>
+                    <p class="text-sm">Criação de Interfaces Gráficas (GUI) com as bibliotecas AWT e Swing.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo08" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 08</h3>
+                    <p class="text-sm">Mecanismos de Tratamento de Exceções para criar programas robustos.</p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo09" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 09</h3>
+                    <p class="text-sm">Uso de Coleções (Collections) e Genéricos para manipulação de grupos de objetos.
+                    </p>
+                </a>
+                <a href="https://maromo.my.canva.site/maromopoo10" target="_blank" class="material-card">
+                    <h3 class="font-bold text-lg cps-red mb-2">Material 10</h3>
+                    <p class="text-sm">Interfaces e Polimorfismo sem hierarquia, definindo contratos de comportamento.
+                    </p>
+                </a>
             </div>
         </section>
+
+
+        <!-- INÍCIO DA NOVA SEÇÃO: INFORMAÇÕES ACADÊMICAS -->
+        <section class="mt-16">
+            <h2 class="text-2xl font-bold text-center mb-8">Informações Acadêmicas da Disciplina</h2>
+            <div class="space-y-4 max-w-4xl mx-auto">
+
+                <!-- Item: Objetivo -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-t-lg">
+                            <span>Objetivo da Disciplina</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <p class="text-gray-600 dark:text-gray-400">Implementar softwares com o uso de uma linguagem de
+                            programação orientada a objetos.</p>
+                    </div>
+                </div>
+
+                <!-- Item: Metodologia -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <span>Metodologia</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <p class="text-gray-600 dark:text-gray-400">PLANEJAMENTO.</p>
+                    </div>
+                </div>
+
+                <!-- Item: Critérios de Avaliação -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <span>Critérios de Avaliação</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <p class="text-gray-600 dark:text-gray-400 mb-2"><strong>Fórmula:</strong> (P1 * 0.40 + PRJ *
+                            0.2 + P2 * 0.40)</p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li><strong>P1 [40%]:</strong> Avaliação 1</li>
+                            <li><strong>PRJ [20%]:</strong> Projeto Documentação</li>
+                            <li><strong>P2 [40%]:</strong> Prova Bimestral</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item: Carga Horária -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <span>Carga Horária</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li><strong>Semanal:</strong> 4 horas</li>
+                            <li><strong>Teórica:</strong> 2 horas</li>
+                            <li><strong>Prática:</strong> 2 horas</li>
+                            <li><strong>Semestral:</strong> 80 horas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item: Referências Bibliográficas -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <h3 class="accordion-header">
+                        <button type="button"
+                            class="accordion-toggle flex justify-between items-center w-full p-5 font-semibold text-left text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-b-lg">
+                            <span>Referências Bibliográficas</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="accordion-content hidden p-5 border-t dark:border-gray-700">
+                        <h4 class="font-semibold mb-2 dark:text-white">Bibliografia Básica</h4>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
+                            <li>SERSON, R. R. Programação orientada a objetos com Java 6 - Curso universitário.
+                                Brasport, 2008.</li>
+                            <li>SANTOS, Rafael. Introdução à Programação Orientada a Objetos usando Java. Campus, 2003.
+                            </li>
+                            <li>GONCALVES, Edson. Desenvolvendo Aplicações Web com JSP, Servlets, JavaServer Faces,
+                                Hibernate, EJB 3 Persistence e Ajax. Ciencia Moderna, 2007.</li>
+                        </ul>
+                        <h4 class="font-semibold mb-2 dark:text-white">Bibliografia Complementar</h4>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li>LARMAN, C. Utilizando UML e padrões: uma introdução à análise e projeto orientados a
+                                objetos. Bookman, 2007.</li>
+                            <li>BOOCH, G.; RUMBAUGH, J; JACOBSON, I. UML: Guia do usuário. Elsevier, 2006.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- FIM DA NOVA SEÇÃO -->
     </main>
 
     <!-- Footer -->
@@ -125,4 +303,5 @@
     <!-- ATUALIZADO: Link para o script externo -->
     <script src="script.js"></script>
 </body>
+
 </html>
