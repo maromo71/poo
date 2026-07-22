@@ -1,45 +1,41 @@
-// script.js
-
 document.addEventListener('DOMContentLoaded', () => {
-
-    // --- LÓGICA PARA O TEMA (DARK MODE) ---
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
     const applyTheme = (isDark) => {
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-            themeToggleLightIcon.classList.remove('hidden');
-            themeToggleDarkIcon.classList.add('hidden');
-        } else {
-            document.documentElement.classList.remove('dark');
-            themeToggleDarkIcon.classList.remove('hidden');
-            themeToggleLightIcon.classList.add('hidden');
+        document.documentElement.classList.toggle('dark', isDark);
+
+        if (themeToggleDarkIcon && themeToggleLightIcon) {
+            themeToggleDarkIcon.classList.toggle('hidden', isDark);
+            themeToggleLightIcon.classList.toggle('hidden', !isDark);
         }
     };
 
-    const isDarkModePreferred = localStorage.getItem('color-theme') === 'dark' || 
-                                (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const storedTheme = localStorage.getItem('color-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const isDarkModePreferred = storedTheme ? storedTheme === 'dark' : prefersDark;
 
     applyTheme(isDarkModePreferred);
 
-    themeToggleBtn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
-        applyTheme(isDark);
-    });
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = !document.documentElement.classList.contains('dark');
+            localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+            applyTheme(isDark);
+        });
+    }
 
-    // --- LÓGICA PARA O ACCORDION (NOVO) ---
     const accordionToggles = document.querySelectorAll('.accordion-toggle');
 
-    accordionToggles.forEach(button => {
+    accordionToggles.forEach((button) => {
         button.addEventListener('click', () => {
-            const content = button.parentElement.nextElementSibling;
-            const icon = button.querySelector('svg');
+            const item = button.closest('.accordion-item');
+            const content = item?.querySelector('.accordion-content');
+            const isOpen = button.classList.contains('is-open');
 
-            content.classList.toggle('hidden');
-            icon.classList.toggle('rotate-180');
+            button.classList.toggle('is-open', !isOpen);
+            content?.classList.toggle('is-open', !isOpen);
         });
     });
 });
