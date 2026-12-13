@@ -4,22 +4,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal institucional da disciplina de Programação Orientada a Objetos com materiais em PDF e informações acadêmicas.">
-    <title>Portal POO - Fatec Mogi Mirim</title>
+    <meta name="description" content="Portal institucional da disciplina de Programação Orientada a Objetos (ILP007) da Fatec Mogi Mirim - Centro Paula Souza, com materiais em PDF, guia de ambiente Java 21 LTS, quiz interativo e simulador de média.">
+    <meta name="theme-color" content="#B20000">
+    <title>Portal POO - Fatec Mogi Mirim | Centro Paula Souza</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function () {
+            try {
+                var storedTheme = localStorage.getItem('color-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                /* Ignora falha de acesso ao armazenamento local */
+            }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Roboto+Slab:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a href="#top" class="skip-link">Pular para o conteúdo principal</a>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <div class="cps-topbar">
+        <div class="cps-ribbon" aria-hidden="true"></div>
+        <div class="container cps-topbar-inner">
+            <span>Centro Paula Souza • Governo do Estado de São Paulo</span>
+            <span>Fatec Mogi Mirim • ILP007</span>
+        </div>
+    </div>
+
     <header class="site-header">
         <div class="container nav-bar">
             <a href="#top" class="brand" aria-label="Portal POO - início">
-                <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim"
-                    onerror="this.onerror=null;this.src='https://placehold.co/220x70/0f2b3c/ffffff?text=Fatec+Mogi+Mirim';">
+                <span class="brand-logo-wrap">
+                    <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim - Centro Paula Souza"
+                        onerror="this.onerror=null;this.src='https://placehold.co/220x70/ffffff/005C6D?text=Fatec+Mogi+Mirim';">
+                </span>
                 <div>
                     <span class="eyebrow">Fatec Mogi Mirim</span>
                     <strong>Programação Orientada a Objetos</strong>
@@ -29,28 +57,66 @@
             <nav class="nav-links" aria-label="Navegação principal">
                 <a href="#pilares">Pilares</a>
                 <a href="#materiais">Materiais</a>
+                <a href="#ambiente">Ambiente &amp; Quiz</a>
                 <a href="#informacoes">Informações</a>
-                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Alternar tema">
-                    <svg id="theme-toggle-dark-icon" class="icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+                    <svg id="theme-toggle-dark-icon" class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
                         <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
                     </svg>
-                    <svg id="theme-toggle-light-icon" class="icon hidden" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    <svg id="theme-toggle-light-icon" class="icon hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
                     </svg>
                 </button>
-            </nav>
+
+                <button id="mobile-menu-toggle" type="button" class="mobile-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main id="top" class="container">
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+            <div class="mobile-drawer-header">
+                <div class="mobile-drawer-brand">
+                    <span class="eyebrow">Fatec Mogi Mirim • ILP007</span>
+                    <strong>Portal POO</strong>
+                </div>
+                <button id="mobile-menu-close" type="button" class="mobile-menu-close" aria-label="Fechar menu">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <nav class="mobile-drawer-nav" aria-label="Menu de navegação mobile">
+                <a href="#top" class="mobile-nav-link">Início</a>
+                <a href="#pilares" class="mobile-nav-link">Pilares da POO</a>
+                <a href="#materiais" class="mobile-nav-link">Materiais em PDF</a>
+                <a href="#ambiente" class="mobile-nav-link">Ambiente &amp; Quiz</a>
+                <a href="#simulador" class="mobile-nav-link">Simulador de Média</a>
+                <a href="#informacoes" class="mobile-nav-link">Informações</a>
+            </nav>
+        </div>
+    </div>
+
+    <main id="top" class="container" tabindex="-1">
         <section class="hero">
             <div class="hero-content">
-                <span class="pill">Disciplina ILP007</span>
-                <h1>Programação Orientada a Objetos com uma experiência de aprendizagem mais moderna.</h1>
-                <p>Explore os pilares da POO, acesse materiais em PDF e acompanhe as informações acadêmicas da disciplina em um ambiente visual mais claro e profissional.</p>
+                <span class="pill">Disciplina ILP007 • Java 21 LTS</span>
+                <h1>Programação Orientada a Objetos com experiência moderna e foco prático.</h1>
+                <p>Explore os quatro pilares da POO, acompanhe seu progresso nos materiais em PDF, configure seu ambiente Java e simule sua média acadêmica em um portal alinhado à identidade visual do Centro Paula Souza.</p>
                 <div class="hero-actions">
-                    <a href="#materiais" class="btn btn-primary">Acessar materiais</a>
-                    <a href="#informacoes" class="btn btn-secondary">Ver informações</a>
+                    <a href="#materiais" class="btn btn-primary">Explorar materiais</a>
+                    <a href="#simulador" class="btn btn-secondary">Simular média</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-card">
@@ -65,16 +131,69 @@
                         <strong>80h</strong>
                         <span>Carga horária</span>
                     </div>
+                    <div class="stat-card">
+                        <strong id="hero-progress-stat">0/11</strong>
+                        <span>Estudados</span>
+                    </div>
                 </div>
             </div>
+
             <div class="hero-panel">
-                <div class="hero-panel-card">
-                    <h2>Resumo da disciplina</h2>
-                    <ul>
-                        <li>Objetivo: desenvolver soluções com linguagem orientada a objetos.</li>
-                        <li>Metodologia: aulas e materiais estruturados em etapas.</li>
-                        <li>Formato: teoria e prática com foco em aplicação.</li>
-                    </ul>
+                <div class="ide-card">
+                    <div class="ide-header">
+                        <div class="ide-dots" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="ide-tabs" role="tablist" aria-label="Visualização da disciplina">
+                            <button type="button" id="tab-btn-resumo" class="ide-tab is-active" role="tab" aria-selected="true" aria-controls="tab-resumo" data-tab-target="tab-resumo">Resumo</button>
+                            <button type="button" id="tab-btn-java" class="ide-tab" role="tab" aria-selected="false" aria-controls="tab-java" data-tab-target="tab-java">DisciplinaPOO.java</button>
+                        </div>
+                    </div>
+
+                    <div id="tab-resumo" class="ide-panel is-active" role="tabpanel" aria-labelledby="tab-btn-resumo">
+                        <h2>Resumo da disciplina</h2>
+                        <ul>
+                            <li><strong>Objetivo:</strong> desenvolver soluções com linguagem orientada a objetos.</li>
+                            <li><strong>Metodologia:</strong> aulas e materiais estruturados em etapas.</li>
+                            <li><strong>Formato:</strong> teoria e prática com foco em aplicação (2h teóricas + 2h práticas/semana).</li>
+                        </ul>
+                        <div class="ide-meta-bar">
+                            <span class="ide-tag">Java 21 LTS • Eclipse Adoptium • UML</span>
+                        </div>
+                    </div>
+
+                    <div id="tab-java" class="ide-panel hidden" role="tabpanel" aria-labelledby="tab-btn-java">
+                        <div class="ide-code-header">
+                            <span>src/br/edu/fatecmm/DisciplinaPOO.java</span>
+                            <button type="button" id="copy-hero-code" class="copy-code-btn">Copiar</button>
+                        </div>
+                        <pre><code id="hero-java-code">package br.edu.fatecmm;
+
+public class DisciplinaPOO {
+    private String codigo = "ILP007";
+    private String nome = "Programação Orientada a Objetos";
+    private int cargaHoraria = 80;
+
+    public DisciplinaPOO(String codigo, String nome, int cargaHoraria) {
+        this.codigo = codigo;
+        this.nome = nome;
+        this.cargaHoraria = cargaHoraria;
+    }
+
+    public void exibirResumo() {
+        System.out.println(codigo + " - " + nome + " (" + cargaHoraria + "h)");
+    }
+
+    public static void main(String[] args) {
+        DisciplinaPOO poo = new DisciplinaPOO(
+            "ILP007", "Programação Orientada a Objetos", 80
+        );
+        poo.exibirResumo();
+    }
+}</code></pre>
+                    </div>
                 </div>
             </div>
         </section>
@@ -83,46 +202,100 @@
             <div class="section-heading">
                 <span class="pill pill-alt">Fundamentos</span>
                 <h2>Os 4 pilares da POO</h2>
-                <p>Conheça os conceitos essenciais que sustentam a programação orientada a objetos.</p>
+                <p>Toque ou clique nos cartões para explorar conceitos e exemplos práticos em Java.</p>
             </div>
             <div class="pillars-grid">
-                <article class="flip-card">
+                <article class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Encapsulamento: toque ou pressione Enter para ver conceito e exemplo em Java">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <rect x="9" y="10" width="6" height="5" rx="1"></rect>
+                                    <path d="M10.5 10V8.5a1.5 1.5 0 013 0V10"></path>
+                                </svg>
+                            </span>
                             <h3>Encapsulamento</h3>
+                            <span class="pillar-sub">Proteção e coesão</span>
+                            <span class="flip-hint">Toque para virar ↻</span>
                         </div>
                         <div class="flip-card-back">
                             <p>Agrupa dados e métodos em uma única unidade, protegendo o estado interno dos objetos.</p>
+                            <pre class="mini-code"><code>private double saldo;
+public void depositar(double v) { ... }</code></pre>
+                            <span class="flip-hint">Voltar ↺</span>
                         </div>
                     </div>
                 </article>
-                <article class="flip-card">
+
+                <article class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Herança: toque ou pressione Enter para ver conceito e exemplo em Java">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                    <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                                    <rect x="3" y="16" width="6" height="4" rx="1"></rect>
+                                    <rect x="15" y="16" width="6" height="4" rx="1"></rect>
+                                    <path d="M12 7v4M6 16v-3a2 2 0 012-2h8a2 2 0 012 2v3"></path>
+                                </svg>
+                            </span>
                             <h3>Herança</h3>
+                            <span class="pillar-sub">Reúso e especialização</span>
+                            <span class="flip-hint">Toque para virar ↻</span>
                         </div>
                         <div class="flip-card-back">
                             <p>Permite reutilizar comportamentos e características entre classes relacionadas.</p>
+                            <pre class="mini-code"><code>public class Carro extends Veiculo {
+  private int numPortas;
+}</code></pre>
+                            <span class="flip-hint">Voltar ↺</span>
                         </div>
                     </div>
                 </article>
-                <article class="flip-card">
+
+                <article class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Polimorfismo: toque ou pressione Enter para ver conceito e exemplo em Java">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                    <circle cx="7" cy="7" r="3"></circle>
+                                    <rect x="14" y="4" width="6" height="6" rx="1"></rect>
+                                    <polygon points="12,13 17,21 7,21"></polygon>
+                                </svg>
+                            </span>
                             <h3>Polimorfismo</h3>
+                            <span class="pillar-sub">Muitas formas</span>
+                            <span class="flip-hint">Toque para virar ↻</span>
                         </div>
                         <div class="flip-card-back">
                             <p>Possibilita diferentes respostas para a mesma mensagem, de acordo com o objeto.</p>
+                            <pre class="mini-code"><code>@Override
+public boolean validarDocumento() { ... }</code></pre>
+                            <span class="flip-hint">Voltar ↺</span>
                         </div>
                     </div>
                 </article>
-                <article class="flip-card">
+
+                <article class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Abstração: toque ou pressione Enter para ver conceito e exemplo em Java">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                </svg>
+                            </span>
                             <h3>Abstração</h3>
+                            <span class="pillar-sub">Essência do domínio</span>
+                            <span class="flip-hint">Toque para virar ↻</span>
                         </div>
                         <div class="flip-card-back">
                             <p>Foca nas características essenciais, simplificando a representação de problemas reais.</p>
+                            <pre class="mini-code"><code>public abstract class Conta {
+  public abstract void retirar(float v);
+}</code></pre>
+                            <span class="flip-hint">Voltar ↺</span>
                         </div>
                     </div>
                 </article>
@@ -133,64 +306,234 @@
             <div class="section-heading">
                 <span class="pill pill-alt">Materiais</span>
                 <h2>Conteúdo organizado por unidade</h2>
-                <p>Acesse rapidamente os materiais de apoio da disciplina em formato PDF.</p>
+                <p>Acesse os PDFs da disciplina, filtre por módulo e acompanhe o que já estudou.</p>
             </div>
+
+            <div class="study-progress-card">
+                <div class="study-progress-header">
+                    <div>
+                        <span id="progress-text">0 de 11 materiais concluídos</span>
+                    </div>
+                    <strong id="progress-percent">0%</strong>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-text">
+                    <div id="progress-bar" class="progress-fill"></div>
+                </div>
+                <button type="button" id="reset-progress" class="btn-link">Limpar progresso</button>
+            </div>
+
+            <div class="materials-toolbar">
+                <div class="search-box">
+                    <input id="material-search" type="search" placeholder="Buscar por assunto (ex: Java, Herança, Swing, Exceções)..." aria-label="Buscar materiais em PDF">
+                </div>
+                <div class="filter-chips" role="group" aria-label="Filtrar materiais por módulo">
+                    <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Todos (11)</button>
+                    <button type="button" class="filter-chip" data-filter="fundamentos" aria-pressed="false">Ambiente &amp; Base (00–02)</button>
+                    <button type="button" class="filter-chip" data-filter="linguagem" aria-pressed="false">Sintaxe &amp; Dados (03–05)</button>
+                    <button type="button" class="filter-chip" data-filter="poo" aria-pressed="false">POO &amp; Avançado (06–10)</button>
+                </div>
+                <p id="materials-count" class="materials-count" aria-live="polite">Exibindo 11 de 11 materiais</p>
+            </div>
+
             <div class="materials-grid">
-                <a href="materiais/POO_00.pdf" target="_blank" class="material-card">
-                    <span class="material-number">00</span>
+                <article class="material-card" data-material-id="POO_00" data-category="fundamentos" data-keywords="00 ides ferramentas ambiente jdk adoptium vscode intellij eclipse netbeans poo_00">
+                    <div class="material-card-top">
+                        <span class="material-number">00</span>
+                        <span class="material-tag">Ambiente &amp; Base</span>
+                    </div>
                     <h3>Material 00</h3>
                     <p>IDEs e Ferramentas para desenvolvimento em POO.</p>
-                </a>
-                <a href="materiais/POO_01.pdf" target="_blank" class="material-card">
-                    <span class="material-number">01</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_00.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_00" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_01" data-category="fundamentos" data-keywords="01 introducao conceitos poo paradigma estruturado classes objetos uml poo_01">
+                    <div class="material-card-top">
+                        <span class="material-number">01</span>
+                        <span class="material-tag">Ambiente &amp; Base</span>
+                    </div>
                     <h3>Material 01</h3>
                     <p>Introdução aos conceitos de POO e comparação com o paradigma estruturado.</p>
-                </a>
-                <a href="materiais/POO_02.pdf" target="_blank" class="material-card">
-                    <span class="material-number">02</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_01.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_01" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_02" data-category="fundamentos" data-keywords="02 introducao linguagem java caracteristicas plataforma jvm jdk jre bytecode poo_02">
+                    <div class="material-card-top">
+                        <span class="material-number">02</span>
+                        <span class="material-tag">Ambiente &amp; Base</span>
+                    </div>
                     <h3>Material 02</h3>
                     <p>Introdução à Linguagem Java, características e componentes da plataforma.</p>
-                </a>
-                <a href="materiais/POO_03.pdf" target="_blank" class="material-card">
-                    <span class="material-number">03</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_02.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_02" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_03" data-category="linguagem" data-keywords="03 variaveis tipos operadores estruturas controle decisao repeticao scanner entrada saida poo_03">
+                    <div class="material-card-top">
+                        <span class="material-number">03</span>
+                        <span class="material-tag">Sintaxe &amp; Dados</span>
+                    </div>
                     <h3>Material 03</h3>
                     <p>Variáveis, operadores, estruturas de controle e entrada/saída.</p>
-                </a>
-                <a href="materiais/POO_04.pdf" target="_blank" class="material-card">
-                    <span class="material-number">04</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_03.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_03" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_04" data-category="linguagem" data-keywords="04 vetores matrizes arrays dados memoria indices laco poo_04">
+                    <div class="material-card-top">
+                        <span class="material-number">04</span>
+                        <span class="material-tag">Sintaxe &amp; Dados</span>
+                    </div>
                     <h3>Material 04</h3>
                     <p>Vetores, matrizes e organização de dados em memória.</p>
-                </a>
-                <a href="materiais/POO_05.pdf" target="_blank" class="material-card">
-                    <span class="material-number">05</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_04.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_04" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_05" data-category="linguagem" data-keywords="05 construtores sobrecarga referencia this classe math metodos poo_05">
+                    <div class="material-card-top">
+                        <span class="material-number">05</span>
+                        <span class="material-tag">Sintaxe &amp; Dados</span>
+                    </div>
                     <h3>Material 05</h3>
                     <p>Construtores, sobrecarga, referência this e classe Math.</p>
-                </a>
-                <a href="materiais/POO_06.pdf" target="_blank" class="material-card">
-                    <span class="material-number">06</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_05.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_05" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_06" data-category="poo" data-keywords="06 heranca sobrescrita override classes abstratas extends super poo_06">
+                    <div class="material-card-top">
+                        <span class="material-number">06</span>
+                        <span class="material-tag">POO &amp; Avançado</span>
+                    </div>
                     <h3>Material 06</h3>
                     <p>Herança, sobrescrita e classes abstratas.</p>
-                </a>
-                <a href="materiais/POO_07.pdf" target="_blank" class="material-card">
-                    <span class="material-number">07</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_06.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_06" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_07" data-category="poo" data-keywords="07 interfaces graficas awt swing jframe eventos botoes jpanel gui poo_07">
+                    <div class="material-card-top">
+                        <span class="material-number">07</span>
+                        <span class="material-tag">POO &amp; Avançado</span>
+                    </div>
                     <h3>Material 07</h3>
                     <p>Interfaces gráficas com AWT e Swing.</p>
-                </a>
-                <a href="materiais/POO_08.pdf" target="_blank" class="material-card">
-                    <span class="material-number">08</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_07.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_07" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_08" data-category="poo" data-keywords="08 tratamento excecoes try catch finally throw throws erros seguranca poo_08">
+                    <div class="material-card-top">
+                        <span class="material-number">08</span>
+                        <span class="material-tag">POO &amp; Avançado</span>
+                    </div>
                     <h3>Material 08</h3>
                     <p>Tratamento de exceções para programas mais seguros.</p>
-                </a>
-                <a href="materiais/POO_09.pdf" target="_blank" class="material-card">
-                    <span class="material-number">09</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_08.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_08" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_09" data-category="poo" data-keywords="09 colecoes genericos list arraylist set map estruturas dados collections poo_09">
+                    <div class="material-card-top">
+                        <span class="material-number">09</span>
+                        <span class="material-tag">POO &amp; Avançado</span>
+                    </div>
                     <h3>Material 09</h3>
                     <p>Coleções e genéricos para manipulação de estruturas de dados.</p>
-                </a>
-                <a href="materiais/POO_10.pdf" target="_blank" class="material-card">
-                    <span class="material-number">10</span>
+                    <div class="material-actions">
+                        <a href="materiais/POO_09.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_09" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+
+                <article class="material-card" data-material-id="POO_10" data-category="poo" data-keywords="10 interfaces polimorfismo contratos comportamento implements override poo_10">
+                    <div class="material-card-top">
+                        <span class="material-number">10</span>
+                        <span class="material-tag">POO &amp; Avançado</span>
+                    </div>
                     <h3>Material 10</h3>
                     <p>Interfaces e polimorfismo com foco em contratos de comportamento.</p>
-                </a>
+                    <div class="material-actions">
+                        <a href="materiais/POO_10.pdf" target="_blank" rel="noopener noreferrer" class="material-link">Abrir PDF <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="study-toggle" data-material-toggle="POO_10" aria-pressed="false">Marcar estudado</button>
+                    </div>
+                </article>
+            </div>
+
+            <div id="materials-empty" class="empty-state hidden">
+                <p>Nenhum material encontrado para os filtros aplicados.</p>
+                <button type="button" id="clear-filters" class="btn btn-secondary">Limpar busca e filtros</button>
+            </div>
+        </section>
+
+        <section id="ambiente" class="section-block">
+            <div class="section-heading">
+                <span class="pill pill-alt">Prática</span>
+                <h2>Ambiente Java e desafio interativo</h2>
+                <p>Prepare sua estação de trabalho conforme o Material 00 e teste seus conhecimentos iniciais.</p>
+            </div>
+
+            <div class="setup-grid">
+                <article class="setup-card">
+                    <span class="setup-badge">Passo 1 • Kit de Desenvolvimento</span>
+                    <h3>JDK 21 LTS (Eclipse Adoptium / Temurin)</h3>
+                    <p>Instale a versão de suporte de longo prazo recomendada para compilar e executar aplicações Java com estabilidade e recursos modernos.</p>
+                    <a href="https://adoptium.net/pt-BR/temurin/releases?version=21" target="_blank" rel="noopener noreferrer" class="setup-link">Baixar JDK 21 LTS <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="setup-card">
+                    <span class="setup-badge">Passo 2 • Editor Leve</span>
+                    <h3>Visual Studio Code + Extension Pack for Java</h3>
+                    <p>Editor ágil e multiplataforma com suporte completo a depuração, Maven/Gradle e execução rápida de projetos Java.</p>
+                    <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="setup-link">Acessar VS Code <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="setup-card">
+                    <span class="setup-badge">Passo 3 • IDE Completa</span>
+                    <h3>IntelliJ IDEA (Community ou Ultimate com e-mail @cps.sp.gov.br)</h3>
+                    <p>IDE profissional da JetBrains com licença educacional gratuita da edição Ultimate utilizando seu e-mail institucional CPS.</p>
+                    <a href="https://www.jetbrains.com/community/education/" target="_blank" rel="noopener noreferrer" class="setup-link">Licença Educacional <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+
+            <div id="poo-quiz" class="quiz-card">
+                <div class="quiz-header">
+                    <div>
+                        <span class="pill">Quiz Interativo</span>
+                        <h3>Desafio Rápido de POO</h3>
+                    </div>
+                    <div class="quiz-meta">
+                        <span id="quiz-step">Pergunta 1 de 4</span>
+                        <strong id="quiz-score">Acertos: 0</strong>
+                    </div>
+                </div>
+                <p id="quiz-question" class="quiz-question"></p>
+                <div id="quiz-options" class="quiz-options" role="group" aria-label="Opções de resposta"></div>
+                <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite"></div>
+                <div class="quiz-actions">
+                    <button type="button" id="quiz-next" class="btn btn-primary hidden">Próxima pergunta</button>
+                    <button type="button" id="quiz-restart" class="btn btn-secondary hidden">Refazer desafio</button>
+                </div>
             </div>
         </section>
 
@@ -198,7 +541,7 @@
             <div class="section-heading">
                 <span class="pill pill-alt">Informações</span>
                 <h2>Dados acadêmicos da disciplina</h2>
-                <p>Entenda os objetivos, avaliação e referências da unidade.</p>
+                <p>Entenda os objetivos, avaliação, simulador de nota e referências da unidade.</p>
             </div>
 
             <div class="info-grid">
@@ -208,7 +551,7 @@
                 </article>
                 <article class="info-card">
                     <h3>Carga horária</h3>
-                    <p>4 horas semanais, distribuídas em 2 horas teóricas e 2 horas práticas.</p>
+                    <p>4 horas semanais, distribuídas em 2 horas teóricas e 2 horas práticas (total de 80 horas).</p>
                 </article>
                 <article class="info-card">
                     <h3>Avaliação</h3>
@@ -216,32 +559,96 @@
                 </article>
             </div>
 
+            <section id="simulador" class="grade-simulator" aria-labelledby="simulador-titulo">
+                <div class="simulator-header">
+                    <h3 id="simulador-titulo">Simulador de Média Final</h3>
+                    <p>Simule seu aproveitamento utilizando a fórmula oficial da disciplina: <strong>P1 × 0,40 + PRJ × 0,20 + P2 × 0,40</strong>.</p>
+                </div>
+
+                <div class="simulator-layout">
+                    <div class="simulator-inputs">
+                        <div class="grade-field">
+                            <div class="grade-field-header">
+                                <label for="grade-p1">P1 (peso 40%)</label>
+                                <strong id="val-p1">6,0</strong>
+                            </div>
+                            <div class="grade-controls">
+                                <input id="grade-p1" type="range" min="0" max="10" step="0.5" value="6">
+                                <input id="grade-p1-num" type="number" min="0" max="10" step="0.1" value="6" aria-label="Nota P1">
+                            </div>
+                        </div>
+
+                        <div class="grade-field">
+                            <div class="grade-field-header">
+                                <label for="grade-prj">PRJ (peso 20%)</label>
+                                <strong id="val-prj">7,0</strong>
+                            </div>
+                            <div class="grade-controls">
+                                <input id="grade-prj" type="range" min="0" max="10" step="0.5" value="7">
+                                <input id="grade-prj-num" type="number" min="0" max="10" step="0.1" value="7" aria-label="Nota PRJ">
+                            </div>
+                        </div>
+
+                        <div class="grade-field">
+                            <div class="grade-field-header">
+                                <label for="grade-p2">P2 (peso 40%)</label>
+                                <strong id="val-p2">6,0</strong>
+                            </div>
+                            <div class="grade-controls">
+                                <input id="grade-p2" type="range" min="0" max="10" step="0.5" value="6">
+                                <input id="grade-p2-num" type="number" min="0" max="10" step="0.1" value="6" aria-label="Nota P2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="simulator-result">
+                        <span class="result-label">Média estimada</span>
+                        <strong id="grade-result" class="grade-value">6,2</strong>
+                        <span id="grade-status" class="grade-status status-pass">Aprovado na média</span>
+                        <p id="grade-hint" class="grade-hint"></p>
+                    </div>
+                </div>
+            </section>
+
             <div class="accordion-stack">
                 <div class="accordion-item">
                     <h3 class="accordion-header">
-                        <button type="button" class="accordion-toggle">
+                        <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="acc-metodologia">
                             <span>Metodologia</span>
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9l-7 7-7-7"></path></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M19 9l-7 7-7-7"></path>
+                            </svg>
                         </button>
                     </h3>
-                    <div class="accordion-content">
-                        <p>Planejamento, prática e acompanhamento de conteúdos fundamentais para o desenvolvimento em POO.</p>
+                    <div id="acc-metodologia" class="accordion-content">
+                        <p>Planejamento, prática e acompanhamento de conteúdos fundamentais para o desenvolvimento em POO. As aulas integram exposição teórica (2 horas semanais) com prática em laboratório utilizando Java 21 LTS (2 horas semanais), estudos dirigidos em UML, listas de exercícios e desenvolvimento de projeto prático (PRJ).</p>
                     </div>
                 </div>
 
                 <div class="accordion-item">
                     <h3 class="accordion-header">
-                        <button type="button" class="accordion-toggle">
+                        <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="acc-referencias">
                             <span>Referências bibliográficas</span>
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9l-7 7-7-7"></path></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M19 9l-7 7-7-7"></path>
+                            </svg>
                         </button>
                     </h3>
-                    <div class="accordion-content">
+                    <div id="acc-referencias" class="accordion-content">
                         <ul>
                             <li>SERSON, R. R. Programação orientada a objetos com Java 6 - Curso universitário.</li>
                             <li>SANTOS, Rafael. Introdução à Programação Orientada a Objetos usando Java.</li>
                             <li>BOOCH, G.; RUMBAUGH, J.; JACOBSON, I. UML: Guia do usuário.</li>
                         </ul>
+                        <div class="bib-complementar">
+                            <h4>Bibliografia complementar</h4>
+                            <ul>
+                                <li>MENDES, Douglas Rocha. Programação Java com ênfase em Orientação a Objetos.</li>
+                                <li>DEITEL, Paul; DEITEL, Harvey. Java: como programar.</li>
+                                <li>ARNOLD, Ken; GOSLING, James; HOLMES, David. A Linguagem de Programação Java.</li>
+                                <li>CAELUM. Apostilas Java e Orientação a Objetos (FJ-11).</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -249,13 +656,64 @@
     </main>
 
     <footer class="site-footer">
+        <div class="cps-ribbon" aria-hidden="true"></div>
         <div class="container footer-content">
-            <p>© 2025 - Disciplina de Programação Orientada a Objetos | Fatec Mogi Mirim “Arthur de Azevedo”</p>
-            <p>Desenvolvido por Prof. Mestre Marcos Roberto de Moraes [Maromo]</p>
+            <div class="footer-brand">
+                <span class="brand-logo-wrap">
+                    <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim - Centro Paula Souza"
+                        onerror="this.onerror=null;this.src='https://placehold.co/220x70/ffffff/005C6D?text=Fatec+Mogi+Mirim';">
+                </span>
+                <p>Portal acadêmico da disciplina ILP007 — Fatec Mogi Mirim “Arthur de Azevedo”, unidade de ensino superior tecnológico do Centro Paula Souza.</p>
+            </div>
+
+            <nav class="footer-links" aria-label="Links rápidos">
+                <a href="#pilares">Pilares</a>
+                <a href="#materiais">Materiais</a>
+                <a href="#ambiente">Ambiente &amp; Quiz</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#informacoes">Informações</a>
+            </nav>
+
+            <div class="footer-credits">
+                <p>© 2026 - Disciplina de Programação Orientada a Objetos (ILP007) | Fatec Mogi Mirim “Arthur de Azevedo” • Centro Paula Souza</p>
+                <p>Desenvolvido por Prof. Mestre Marcos Roberto de Moraes [Maromo]</p>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <nav class="mobile-bottom-nav" aria-label="Navegação rápida mobile">
+        <a href="#top" class="mobile-bottom-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"></path>
+            </svg>
+            <span>Início</span>
+        </a>
+        <a href="#pilares" class="mobile-bottom-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 12 12 17 22 12"></polyline>
+                <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            <span>Pilares</span>
+        </a>
+        <a href="#materiais" class="mobile-bottom-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path>
+            </svg>
+            <span>Materiais</span>
+        </a>
+        <a href="#informacoes" class="mobile-bottom-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Info</span>
+        </a>
+    </nav>
+
+    <button type="button" id="back-to-top" class="back-to-top hidden" aria-label="Voltar ao topo">↑</button>
 </body>
 
 </html>
