@@ -227,13 +227,13 @@ textarea {
     font-weight: 700;
 }
 
-/* Proteção institucional da logo em fundo claro/escuro */
+/* Logo institucional com fundo transparente */
 .brand-logo-wrap {
-    background: #FFFFFF;
-    padding: 0.3rem 0.55rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0, 63, 75, 0.12);
-    border: 1px solid rgba(218, 218, 218, 0.8);
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -245,6 +245,10 @@ textarea {
     height: 36px;
     width: auto;
     object-fit: contain;
+}
+
+.site-footer .brand-logo-wrap img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
 }
 
 .brand-text {
@@ -2054,10 +2058,15 @@ html.dark .site-header {
     border-bottom-color: rgba(0, 193, 207, 0.18);
 }
 
-/* Proteção absoluta do logotipo no dark mode */
+/* Logo transparente com adaptação de contraste no dark mode */
 html.dark .brand-logo-wrap {
-    background: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.2);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+html.dark .brand-logo-wrap img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
 }
 
 html.dark .eyebrow {
